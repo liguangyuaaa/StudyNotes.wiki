@@ -1,4 +1,4 @@
-在企业中使用Hive构建离线数仓是一种十分普遍的方案。尽管Hive的使用场景是通过批处理的方式处理大数据，通常对处理时间不敏感。但是在资源有限的情况下，我们需要关注Hive的性能调优，从而方便数据的快速产出。同时，关于Hive的性能调优，也是面试中比较常见的问题，因此掌握Hive性能调优的一些方法，不仅能够在工作中提升效率而且还可以在面试中脱颖而出。本文会通过四个方面介绍Hive性能调优，主要包括：
+``在企业中使用Hive构建离线数仓是一种十分普遍的方案。尽管Hive的使用场景是通过批处理的方式处理大数据，通常对处理时间不敏感。但是在资源有限的情况下，我们需要关注Hive的性能调优，从而方便数据的快速产出。同时，关于Hive的性能调优，也是面试中比较常见的问题，因此掌握Hive性能调优的一些方法，不仅能够在工作中提升效率而且还可以在面试中脱颖而出。本文会通过四个方面介绍Hive性能调优，主要包括：
 
 √性能调优的工具
 
@@ -36,28 +36,28 @@ Stage Plans：包含了非常重要的信息，比如运行作业时的operator 
 
 假设有一张表：
 
-CREATE TABLE employee_partitioned
-(
-  name string,
-  work_place ARRAY<string>,
-  gender_age STRUCT<gender:string,age:int>,
-  skills_score MAP<string,int>,
-  depart_title MAP<STRING,ARRAY<STRING>>
-)
-PARTITIONED BY (Year INT, Month INT)
-ROW FORMAT DELIMITED
-FIELDS TERMINATED BY \'|\'
-COLLECTION ITEMS TERMINATED BY \',\'
-MAP KEYS TERMINATED BY \':\';
-查看执行计划：
+`CREATE TABLE employee_partitioned`
+`(`
+  `name string,`
+  `work_place ARRAY<string>,`
+  `gender_age STRUCT<gender:string,age:int>,`
+  `skills_score MAP<string,int>,`
+  `depart_title MAP<STRING,ARRAY<STRING>>`
+`)`
+`PARTITIONED BY (Year INT, Month INT)`
+`ROW FORMAT DELIMITED`
+`FIELDS TERMINATED BY \'|\'`
+`COLLECTION ITEMS TERMINATED BY \',\'`
+`MAP KEYS TERMINATED BY \':\';`
+`查看执行计划：`
 
-EXPLAIN
-SELECT gender_age.gender,
-       count(*)
-FROM employee_partitioned
-WHERE YEAR=2020
-GROUP BY gender_age.gender
-LIMIT 2;
+`EXPLAIN`
+`SELECT gender_age.gender,`
+       `count(*)`
+`FROM employee_partitioned`
+`WHERE YEAR=2020`
+`GROUP BY gender_age.gender`
+`LIMIT 2;`
 执行计划概览：
 
 
